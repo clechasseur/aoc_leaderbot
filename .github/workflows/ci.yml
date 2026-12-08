@@ -158,7 +158,7 @@ jobs:
 
       - name: Start DB Docker containers
         if: ${{ matrix.with-docker }}
-        uses: hoverkraft-tech/compose-action@b659c744ee9bed25aea2307c017ad849bd104433 # v3.2.0
+        uses: hoverkraft-tech/compose-action@a11583f8f7c6a024b6092da4a36014dc1b086505 # v3.2.3
         with:
           down-flags: '--volumes'
 
@@ -206,7 +206,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Start DB Docker containers
-        uses: hoverkraft-tech/compose-action@b659c744ee9bed25aea2307c017ad849bd104433 # v3.2.0
+        uses: hoverkraft-tech/compose-action@a11583f8f7c6a024b6092da4a36014dc1b086505 # v3.2.3
         with:
           down-flags: '--volumes'
 
