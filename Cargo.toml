@@ -53,5 +53,5 @@ clap-verbosity-flag = "3.0.4"
 mockall = "0.15.0"
 serial_test = "4.0.1"
 test-log = { version = "0.2.21", default-features = false }
-testcontainers-modules = "0.15.0"
+testcontainers-modules = "0.16.0"
 tracing-test = "0.2.6"
