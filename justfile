@@ -42,13 +42,16 @@ clippy_flags := if warnings_as_errors == "true" { "-- -D warnings" } else { "" }
 force_prep := "false"
 force_prep_flag := if force_prep == "true" { "--force" } else { "" }
 
+no_check_dev_deps := "false"
+no_check_dev_deps_flag := if no_check_dev_deps == "true" { "--no-dev-deps" } else { "" }
+
 open := if env("CI", "") == "" { "true" } else { "false" }
 open_flag := if open == "true" { "--open" } else { "" }
 
-no_deps := if toolchain == "nightly" { "true" } else { "false" }
-no_deps_flag := if no_deps == "true" { "--no-deps" } else { "" }
+no_doc_deps := if toolchain == "nightly" { "true" } else { "false" }
+no_doc_deps_flag := if no_doc_deps == "true" { "--no-deps" } else { "" }
 
-just := "just all_features=" + all_features + " all_targets=" + all_targets + " message_format=" + message_format + " target_tuple=" + target_tuple + " release=" + release + " workspace=" + workspace + " package=" + package + " warnings_as_errors=" + warnings_as_errors + " force_prep=" + force_prep + " open=" + open + " no_deps=" + no_deps
+just := "just all_features=" + all_features + " all_targets=" + all_targets + " message_format=" + message_format + " target_tuple=" + target_tuple + " release=" + release + " workspace=" + workspace + " package=" + package + " warnings_as_errors=" + warnings_as_errors + " force_prep=" + force_prep + " open=" + open + " no_check_dev_deps=" + no_check_dev_deps + " no_doc_deps=" + no_doc_deps
 
 rustdoc_extra_flags := if toolchain == "nightly" { "--cfg aoc_leaderbot_docsrs" } else { "" }
 minimal_check_extra_flags := ""
@@ -109,7 +112,7 @@ check *extra_args:
 
 # Run `cargo hack check` for the feature powerset
 check-powerset *extra_args:
-    {{cargo_hack}} check --target-dir target/check-powerset-target {{package_flag}} --no-dev-deps --lib --bins {{feature_powerset_flag}} {{message_format_flag}} {{target_tuple_flag}} {{release_flag}} {{extra_args}}
+    {{cargo_hack}} check --target-dir target/check-powerset-target {{package_flag}} {{no_check_dev_deps_flag}} --lib --bins {{feature_powerset_flag}} {{message_format_flag}} {{target_tuple_flag}} {{release_flag}} {{extra_args}}
 
 # Run `cargo build`
 build *extra_args:
@@ -142,7 +145,7 @@ update *extra_args:
 doc: _doc
 
 _doc $RUSTDOCFLAGS=("-D warnings " + rustdoc_extra_flags):
-    {{cargo}} doc {{open_flag}} {{no_deps_flag}} {{package_flag}} {{all_features_flag}} {{message_format_flag}}
+    {{cargo}} doc {{open_flag}} {{no_doc_deps_flag}} {{package_flag}} {{all_features_flag}} {{message_format_flag}}
 
 # Check doc coverage with Nightly rustdoc
 doc-coverage: _doc-coverage
