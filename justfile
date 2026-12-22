@@ -53,7 +53,7 @@ no_doc_deps_flag := if no_doc_deps == "true" { "--no-deps" } else { "" }
 
 just := "just all_features=" + all_features + " all_targets=" + all_targets + " message_format=" + message_format + " target_tuple=" + target_tuple + " release=" + release + " workspace=" + workspace + " package=" + package + " warnings_as_errors=" + warnings_as_errors + " force_prep=" + force_prep + " open=" + open + " no_check_dev_deps=" + no_check_dev_deps + " no_doc_deps=" + no_doc_deps
 
-rustdoc_extra_flags := if toolchain == "nightly" { "--cfg aoc_leaderbot_docsrs" } else { "" }
+rustdoc_extra_flags := if toolchain == "nightly" { "--cfg aoc_leaderboard_docsrs --cfg aoc_leaderbot_docsrs" } else { "" }
 minimal_check_extra_flags := ""
 
 skip_test_reqs_value := "running"

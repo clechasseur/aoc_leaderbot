@@ -67,7 +67,7 @@ aoc_leaderboard = { workspace = true, features = ["__test_helpers"] }
 anyhow = { workspace = true }
 assert_matches = { workspace = true }
 clap-verbosity-flag = { workspace = true, features = ["tracing"] }
-dotenvy = { workspace = true }
+dotenv-ng = { workspace = true, features = ["macros"] }
 jiff = { workspace = true }
 rstest = { workspace = true }
 serde_json = { workspace = true }

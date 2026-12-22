@@ -20,13 +20,13 @@ use aoc_leaderbot_slack_lib::leaderbot::reporter::slack::webhook::{
 };
 use clap::{Args, Parser};
 use clap_verbosity_flag::{InfoLevel, Verbosity};
-use dotenvy::dotenv;
+use dotenv::EnvLoader;
 use jiff::ZonedDateTime;
 use tracing_subscriber::EnvFilter;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let _ = dotenv();
+    let _ = unsafe { EnvLoader::new().load_and_modify() };
 
     let cli = Cli::parse_or_defaults()?;
 

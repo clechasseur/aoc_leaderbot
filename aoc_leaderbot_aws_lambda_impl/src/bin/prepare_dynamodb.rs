@@ -8,11 +8,11 @@ use aoc_leaderbot_aws_lib::leaderbot::storage::aws::dynamodb::config::table::{
 };
 use aws_config::BehaviorVersion;
 use clap::Parser;
-use dotenvy::dotenv;
+use dotenv::EnvLoader;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let _ = dotenv();
+    let _ = unsafe { EnvLoader::new().load_and_modify() };
 
     let cli = Cli::parse();
 

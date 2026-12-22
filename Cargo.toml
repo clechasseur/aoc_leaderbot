@@ -27,7 +27,7 @@ aws-config = "1.15.0"
 aws-sdk-dynamodb = { version = "1.144.0", default-features = false }
 clap = "4.6.10"
 derive_builder = "0.20.2"
-dotenvy = "0.15.7"
+dotenv-ng = { version = "1.0.0", features = ["macros"] }
 gratte = "3.0.1"
 itertools = "0.16.0"
 jiff = "1.1.1"

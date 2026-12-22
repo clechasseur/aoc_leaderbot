@@ -30,7 +30,14 @@ tracing = "active"
 
 [lints.rust.unexpected_cfgs]
 level = "warn"
-check-cfg = [ "cfg(ci)", "cfg(tarpaulin)", "cfg(tarpaulin_include)", "cfg(coverage)", "cfg(coverage_nightly)" ]
+check-cfg = [
+    "cfg(ci)",
+    "cfg(tarpaulin)",
+    "cfg(tarpaulin_include)",
+    "cfg(coverage)",
+    "cfg(coverage_nightly)",
+    "cfg(aoc_leaderbot_docsrs)"
+]
 
 [[bin]]
 name = "prepare_dynamodb"
@@ -49,7 +56,7 @@ aoc_leaderbot_lib = { workspace = true, default-features = true }
 aoc_leaderbot_slack_lib = { workspace = true }
 aws-config = { workspace = true, optional = true, features = ["behavior-version-latest"] }
 clap = { workspace = true, optional = true, features = ["derive"] }
-dotenvy = { workspace = true }
+dotenv-ng = { workspace = true, features = ["macros"] }
 gratte = { workspace = true, optional = true }
 lambda_runtime = { workspace = true }
 serde = { workspace = true }

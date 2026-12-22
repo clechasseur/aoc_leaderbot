@@ -88,7 +88,7 @@ version = "4.0.4"
 dependencies = [
  "anyhow",
  "assert_matches",
- "dotenvy",
+ "dotenv-ng",
  "gratte",
  "jiff 1.1.1",
  "reqwest",
@@ -117,7 +117,7 @@ dependencies = [
  "assert_matches",
  "aws-config",
  "clap",
- "dotenvy",
+ "dotenv-ng",
  "gratte",
  "lambda_runtime",
  "rstest",
@@ -184,7 +184,7 @@ dependencies = [
  "clap",
  "clap-verbosity-flag",
  "derive_builder",
- "dotenvy",
+ "dotenv-ng",
  "gratte",
  "itertools 0.16.0",
  "jiff 1.1.1",
@@ -1349,10 +1349,32 @@ dependencies = [
 ]
 
 [[package]]
-name = "dotenvy"
-version = "0.15.7"
+name = "dotenv-ng"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
+checksum = "2ba18c2f7e5db9acfc420d2706b104cc04b074ee609f1ee3be1383d8da7d96bb"
+dependencies = [
+ "dotenv-ng-core",
+ "dotenv-ng-macros",
+]
+
+[[package]]
+name = "dotenv-ng-core"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "96cd2d7607be76b700f707349fe6f48970385220c7c3a59a72e4dcb5e19143ca"
+
+[[package]]
+name = "dotenv-ng-macros"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e02d03222b801d9929097dcc211c7deb047a75fdaba45c63151e66a00416400a"
+dependencies = [
+ "dotenv-ng-core",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "downcast"

@@ -31,6 +31,7 @@ mod real_endpoint {
 
     use aoc_leaderboard::aoc::{Leaderboard, LeaderboardCredentials};
     use assert_matches::assert_matches;
+    use dotenv::EnvLoader;
 
     fn leaderboard_id() -> Option<u64> {
         env::var("AOC_LEADERBOARD_ID")
@@ -55,7 +56,7 @@ mod real_endpoint {
     async fn test_with_real_endpoint() {
         // This test is not executed by default because we could get banned from AoC
         // (we're not supposed to ping a leaderboard's API URL more that once every 15 minutes).
-        let _ = dotenvy::dotenv();
+        let _ = unsafe { EnvLoader::new().load_and_modify() };
 
         if let (Some(leaderboard_id), Some(year), Some(credentials)) =
             (leaderboard_id(), year(), credentials())
