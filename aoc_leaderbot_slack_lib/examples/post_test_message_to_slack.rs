@@ -18,10 +18,10 @@ use aoc_leaderbot_slack_lib::leaderbot::reporter::slack::DEFAULT_USERNAME;
 use aoc_leaderbot_slack_lib::leaderbot::reporter::slack::webhook::{
     LeaderboardSortOrder, SlackWebhookReporter,
 };
-use chrono::{Datelike, Local};
 use clap::{Args, Parser};
 use clap_verbosity_flag::{InfoLevel, Verbosity};
 use dotenvy::dotenv;
+use jiff::ZonedDateTime;
 use tracing_subscriber::EnvFilter;
 
 #[tokio::main]
@@ -141,7 +141,7 @@ impl Cli {
         let year = match cli.year {
             Some(year) => year,
             None => Self::optional_int_env_var("AOC_LEADERBOARD_YEAR")?
-                .unwrap_or_else(|| Local::now().year()),
+                .unwrap_or_else(|| ZonedDateTime::now().year() as i32),
         };
         let leaderboard_id = match cli.leaderboard_id {
             Some(leaderboard_id) => leaderboard_id,

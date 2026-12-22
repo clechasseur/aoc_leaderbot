@@ -12,8 +12,8 @@ use std::future::{Future, ready};
 
 use anyhow::anyhow;
 use aoc_leaderboard::aoc::{Leaderboard, LeaderboardCredentials};
-use chrono::{Datelike, Local};
 use gratte::IntoDiscriminant;
+use jiff::ZonedDateTime;
 use serde::{Deserialize, Serialize};
 
 use crate::error::{ReporterError, StorageError};
@@ -28,7 +28,7 @@ pub trait Config {
     /// Defaults to the current year.
     #[cfg_attr(not(coverage), tracing::instrument(skip(self), level = "trace", ret))]
     fn year(&self) -> i32 {
-        Local::now().year()
+        ZonedDateTime::now().year() as i32
     }
 
     /// ID of the leaderboard to monitor.

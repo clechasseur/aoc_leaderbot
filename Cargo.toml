@@ -25,12 +25,12 @@ aoc_leaderbot_lib = { version = "4.0.4", path = "aoc_leaderbot_lib", default-fea
 aoc_leaderbot_slack_lib = { version = "4.0.4", path = "aoc_leaderbot_slack_lib" }
 aws-config = "1.15.0"
 aws-sdk-dynamodb = { version = "1.144.0", default-features = false }
-chrono = "0.4.46"
 clap = "4.6.10"
 derive_builder = "0.20.2"
 dotenvy = "0.15.7"
 gratte = "3.0.1"
 itertools = "0.16.0"
+jiff = "1.1.1"
 lambda_runtime = "1.5.1"
 reqwest = "0.13.5"
 rstest = "0.29.1"

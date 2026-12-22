@@ -35,11 +35,11 @@ required-features = ["http"]
 [features]
 http = ["dep:reqwest", "dep:serde_json", "dep:tracing", "dep:veil"]
 
-__test_helpers = ["http", "dep:chrono", "dep:rstest", "dep:wiremock"]
+__test_helpers = ["http", "dep:jiff", "dep:rstest", "dep:wiremock"]
 
 [dependencies]
-chrono = { workspace = true, optional = true }
 gratte = { workspace = true }
+jiff = { workspace = true, optional = true }
 reqwest = { workspace = true, optional = true, features = ["json"] }
 rstest = { workspace = true, optional = true }
 serde = { workspace = true, features = ["derive"] }

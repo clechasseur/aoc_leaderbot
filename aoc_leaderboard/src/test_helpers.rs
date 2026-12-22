@@ -5,10 +5,13 @@
 //! [`aoc_leaderbot`]: https://github.com/clechasseur/aoc_leaderbot
 
 use std::fs;
+use std::ops::Deref;
 use std::path::PathBuf;
 use std::sync::LazyLock;
 
-use chrono::{DateTime, Days, TimeZone, Utc};
+use jiff::civil::DateTime;
+use jiff::tz::TimeZone;
+use jiff::{SignedDuration, ZonedDateTime};
 use reqwest::{Method, StatusCode, header};
 use rstest::fixture;
 use wiremock::matchers::{header, method, path, path_regex, query_param};
@@ -21,11 +24,19 @@ pub const TEST_LEADERBOARD_ID: u64 = 12345;
 pub const TEST_AOC_VIEW_KEY: &str = "aoc_view_key";
 pub const TEST_AOC_SESSION: &str = "aoc_session";
 
-pub static TEST_DAY_1: LazyLock<DateTime<Utc>> =
-    LazyLock::new(|| Utc.with_ymd_and_hms(TEST_YEAR, 3, 14, 15, 9, 2).unwrap());
-pub static TEST_DAY_1_TS: LazyLock<i64> = LazyLock::new(|| TEST_DAY_1.timestamp());
-pub static TEST_DAY_2_TS: LazyLock<i64> =
-    LazyLock::new(|| (*TEST_DAY_1 + Days::new(1)).timestamp());
+pub static TEST_DAY_1: LazyLock<ZonedDateTime> = LazyLock::new(|| {
+    DateTime::new(TEST_YEAR as i16, 3, 14, 15, 9, 2, 0)
+        .unwrap()
+        .to_zoned_datetime(TimeZone::UTC)
+        .unwrap()
+});
+
+pub static TEST_DAY_1_TS: LazyLock<i64> = LazyLock::new(|| TEST_DAY_1.timestamp().as_second());
+pub static TEST_DAY_2_TS: LazyLock<i64> = LazyLock::new(|| {
+    (TEST_DAY_1.deref() + SignedDuration::from_hours(24))
+        .timestamp()
+        .as_second()
+});
 
 pub fn leaderboard_file_path(file_name: &str) -> PathBuf {
     [env!("CARGO_MANIFEST_DIR"), "resources", "tests", "leaderboards", file_name]

@@ -66,9 +66,9 @@ veil = { workspace = true, optional = true }
 aoc_leaderboard = { workspace = true, features = ["__test_helpers"] }
 anyhow = { workspace = true }
 assert_matches = { workspace = true }
-chrono = { workspace = true }
 clap-verbosity-flag = { workspace = true, features = ["tracing"] }
 dotenvy = { workspace = true }
+jiff = { workspace = true }
 rstest = { workspace = true }
 serde_json = { workspace = true }
 serial_test = { workspace = true }
