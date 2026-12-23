@@ -95,7 +95,6 @@ dependencies = [
  "rstest",
  "serde",
  "serde_json",
- "serde_with",
  "test-log",
  "thiserror",
  "tokio",
