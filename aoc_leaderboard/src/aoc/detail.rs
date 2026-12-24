@@ -34,12 +34,12 @@ pub mod map_with_number_keys_as_strings {
     where
         &'m M: IntoIterator<Item = (&'k K, &'v V)>,
         K: Display + 'k,
-        V: Serialize + Clone + 'v,
+        V: Serialize + 'v,
         S: Serializer,
     {
         val.into_iter()
-            .map(|(k, v)| (k.to_string(), v.clone()))
-            .collect::<HashMap<String, V>>()
+            .map(|(k, v)| (k.to_string(), v))
+            .collect::<HashMap<_, _>>()
             .serialize(serializer)
     }
 
