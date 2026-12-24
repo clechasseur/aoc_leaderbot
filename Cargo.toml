@@ -24,7 +24,7 @@ aoc_leaderbot_aws_lib = { version = "4.0.4", path = "aoc_leaderbot_aws_lib" }
 aoc_leaderbot_lib = { version = "4.0.4", path = "aoc_leaderbot_lib", default-features = false }
 aoc_leaderbot_slack_lib = { version = "4.0.4", path = "aoc_leaderbot_slack_lib" }
 aws-config = "1.15.0"
-aws-sdk-dynamodb = { version = "1.144.0", default-features = false }
+aws-sdk-dynamodb = { version = "1.145.0", default-features = false }
 clap = "4.6.10"
 derive_builder = "0.20.2"
 dotenv-ng = { version = "1.0.0", features = ["macros"] }
@@ -37,11 +37,11 @@ rstest = "0.29.1"
 serde = "1.0.230"
 serde_dynamo = "4.3.0"
 serde_json = "1.0.157"
-thiserror = "2.0.21"
+thiserror = "2.0.24"
 tokio = "1.55.0"
 tracing = "0.1.45"
 tracing-subscriber = "0.3.24"
-uuid = "1.29.3"
+uuid = "1.30.0"
 veil = "0.3.0"
 wiremock = "0.6.5"
 
