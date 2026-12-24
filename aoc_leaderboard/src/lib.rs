@@ -19,6 +19,7 @@ pub mod aoc;
 pub mod error;
 #[cfg(feature = "__test_helpers")]
 #[doc(hidden)]
+#[cfg_attr(coverage_nightly, coverage(off))]
 pub mod test_helpers;
 
 pub use error::Error;
