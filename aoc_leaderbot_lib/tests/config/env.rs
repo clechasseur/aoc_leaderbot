@@ -13,7 +13,7 @@ mod get_env_config {
         ENV_CONFIG_VIEW_KEY_SUFFIX, ENV_CONFIG_YEAR_SUFFIX, get_env_config,
     };
     use assert_matches::assert_matches;
-    use chrono::{Datelike, Local};
+    use jiff::ZonedDateTime;
     use rstest::{fixture, rstest};
     use serial_test::serial;
     use uuid::Uuid;
@@ -54,7 +54,10 @@ mod get_env_config {
 
         let actual = get_env_config(env_var_prefix).unwrap();
 
-        assert_eq!(actual.year(), if set_year { TEST_YEAR } else { Local::now().year() });
+        assert_eq!(
+            actual.year(),
+            if set_year { TEST_YEAR } else { ZonedDateTime::now().year() as i32 }
+        );
         assert_eq!(actual.leaderboard_id(), TEST_LEADERBOARD_ID);
         match (actual.credentials(), credentials_kind) {
             (LeaderboardCredentials::ViewKey(actual_key), LeaderboardCredentialsKind::ViewKey) => {

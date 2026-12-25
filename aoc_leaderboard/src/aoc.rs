@@ -2,11 +2,11 @@
 //!
 //! [Advent of Code]: https://adventofcode.com/
 
+mod detail;
+
 use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
-use serde_with::DisplayFromStr;
-use serde_with::serde_as;
 
 /// Content of an [Advent of Code] private leaderboard.
 ///
@@ -21,12 +21,10 @@ use serde_with::serde_as;
 /// year at a time.
 ///
 /// [Advent of Code]: https://adventofcode.com/
-#[serde_as]
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Leaderboard {
     /// Year of the event for this leaderboard.
-    #[serde(rename = "event")]
-    #[serde_as(as = "DisplayFromStr")]
+    #[serde(rename = "event", with = "detail::number_as_string")]
     pub year: i32,
 
     /// ID of the [Advent of Code] user that owns this leaderboard.
@@ -40,8 +38,7 @@ pub struct Leaderboard {
     pub day1_ts: i64,
 
     /// Members of this leaderboard.
-    #[serde(default)]
-    #[serde_as(as = "HashMap<DisplayFromStr, _>")]
+    #[serde(default, with = "detail::map_with_number_keys_as_strings")]
     pub members: HashMap<u64, LeaderboardMember>,
 }
 
@@ -239,7 +236,6 @@ impl PartialEq<LeaderboardCredentials> for LeaderboardCredentialsKind {
 /// Information about the stats of a member in an [Advent of Code] [`Leaderboard`].
 ///
 /// [Advent of Code]: https://adventofcode.com/
-#[serde_as]
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LeaderboardMember {
     /// Member's username.
@@ -280,8 +276,7 @@ pub struct LeaderboardMember {
     pub last_star_ts: i64,
 
     /// Information about completed puzzles for the event.
-    #[serde(default)]
-    #[serde_as(as = "HashMap<DisplayFromStr, _>")]
+    #[serde(default, with = "detail::map_with_number_keys_as_strings")]
     pub completion_day_level: HashMap<u32, CompletionDayLevel>,
 }
 

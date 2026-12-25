@@ -7,7 +7,7 @@ mod leaderbot_config {
     use aoc_leaderboard::aoc::LeaderboardCredentials;
     use aoc_leaderboard::test_helpers::{TEST_LEADERBOARD_ID, test_leaderboard_credentials};
     use aoc_leaderbot_lib::leaderbot::Config;
-    use chrono::{Datelike, Local};
+    use jiff::ZonedDateTime;
 
     struct TestLeaderbotConfig;
 
@@ -25,7 +25,7 @@ mod leaderbot_config {
     fn default_year() {
         let config = TestLeaderbotConfig;
 
-        assert_eq!(config.year(), Local::now().year());
+        assert_eq!(config.year(), ZonedDateTime::now().year() as i32);
         assert_eq!(config.leaderboard_id(), TEST_LEADERBOARD_ID);
         assert_eq!(config.credentials(), test_leaderboard_credentials::default());
     }

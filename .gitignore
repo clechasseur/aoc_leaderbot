@@ -27,7 +27,7 @@ codecov.json
 
 # Local environment overrides
 .env
-.env.bak
+.env.*
 
 # Always include .keep files
 !**/.keep

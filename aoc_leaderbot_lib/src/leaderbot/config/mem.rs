@@ -3,8 +3,8 @@
 use std::any::type_name;
 
 use aoc_leaderboard::aoc::LeaderboardCredentials;
-use chrono::{Datelike, Local};
 use derive_builder::{Builder, UninitializedFieldError};
+use jiff::ZonedDateTime;
 use serde::{Deserialize, Serialize};
 
 use crate::leaderbot::Config;
@@ -19,7 +19,7 @@ pub struct MemoryConfig {
     /// Year for which to monitor the leaderboard.
     ///
     /// If not provided, the current year will be used.
-    #[builder(default = "Local::now().year()")]
+    #[builder(default = "ZonedDateTime::now().year() as i32")]
     pub year: i32,
 
     /// Leaderboard ID.

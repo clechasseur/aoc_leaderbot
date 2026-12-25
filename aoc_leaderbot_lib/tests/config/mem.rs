@@ -23,7 +23,7 @@ mod memory_config {
 
         use aoc_leaderbot_lib::Error;
         use assert_matches::assert_matches;
-        use chrono::{Datelike, Local};
+        use jiff::ZonedDateTime;
 
         use super::*;
 
@@ -87,7 +87,7 @@ mod memory_config {
                 .build()
                 .unwrap();
 
-            assert_eq!(actual.year(), Local::now().year());
+            assert_eq!(actual.year(), ZonedDateTime::now().year() as i32);
             assert_eq!(actual.leaderboard_id(), TEST_LEADERBOARD_ID);
             assert_eq!(actual.credentials(), credentials);
         }

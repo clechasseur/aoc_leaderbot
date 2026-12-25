@@ -26,7 +26,13 @@ rustc-args = [ "--cfg", "aoc_leaderbot_docsrs" ]
 
 [lints.rust.unexpected_cfgs]
 level = "warn"
-check-cfg = [ "cfg(tarpaulin)", "cfg(tarpaulin_include)", "cfg(coverage)", "cfg(coverage_nightly)" ]
+check-cfg = [
+    "cfg(tarpaulin)",
+    "cfg(tarpaulin_include)",
+    "cfg(coverage)",
+    "cfg(coverage_nightly)",
+    "cfg(aoc_leaderboard_docsrs)"
+]
 
 [[example]]
 name = "http"
@@ -35,16 +41,15 @@ required-features = ["http"]
 [features]
 http = ["dep:reqwest", "dep:serde_json", "dep:tracing", "dep:veil"]
 
-__test_helpers = ["http", "dep:chrono", "dep:rstest", "dep:wiremock"]
+__test_helpers = ["http", "dep:jiff", "dep:rstest", "dep:wiremock"]
 
 [dependencies]
-chrono = { workspace = true, optional = true }
 gratte = { workspace = true }
+jiff = { workspace = true, optional = true }
 reqwest = { workspace = true, optional = true, features = ["json"] }
 rstest = { workspace = true, optional = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true, optional = true }
-serde_with = { workspace = true }
 thiserror = { workspace = true }
 tracing = { workspace = true, optional = true }
 veil = { workspace = true, optional = true }
@@ -53,7 +58,7 @@ wiremock = { workspace = true, optional = true }
 [dev-dependencies]
 anyhow = { workspace = true }
 assert_matches = { workspace = true }
-dotenvy = { workspace = true }
+dotenv-ng = { workspace = true, features = ["macros"] }
 rstest = { workspace = true }
 serde_json = { workspace = true }
 test-log = { workspace = true, default-features = false, features = ["trace"] }

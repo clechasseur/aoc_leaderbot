@@ -12,13 +12,14 @@
 #![deny(rustdoc::missing_crate_level_docs)]
 #![deny(rustdoc::broken_intra_doc_links)]
 #![deny(rustdoc::private_intra_doc_links)]
-#![cfg_attr(docsrs, feature(doc_cfg))]
+#![cfg_attr(aoc_leaderboard_docsrs, feature(doc_cfg))]
 #![cfg_attr(coverage_nightly, feature(coverage_attribute))]
 
 pub mod aoc;
 pub mod error;
 #[cfg(feature = "__test_helpers")]
 #[doc(hidden)]
+#[cfg_attr(coverage_nightly, coverage(off))]
 pub mod test_helpers;
 
 pub use error::Error;

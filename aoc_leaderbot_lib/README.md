@@ -10,7 +10,7 @@ Add `aoc_leaderbot_lib` to your dependencies:
 
 ```toml
 [dependencies]
-aoc_leaderbot_lib = "4.0.2"
+aoc_leaderbot_lib = "4.0.4"
 ```
 
 or by running:

@@ -1,12 +1,12 @@
 use std::env;
 
 use aoc_leaderboard::aoc::{Leaderboard, LeaderboardCredentials};
-use dotenvy::dotenv;
+use dotenv::EnvLoader;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     // Maybe your config lives in a `.env` file?
-    let _ = dotenv();
+    let _ = unsafe { EnvLoader::new().load_and_modify() };
 
     // Fetch leaderboard ID and AoC credentials from the environment.
     let leaderboard_id = env::var("AOC_LEADERBOARD_ID")?.parse()?;
@@ -14,7 +14,7 @@ async fn main() -> anyhow::Result<()> {
 
     // Load the leaderboard from the AoC website.
     // Careful not to call this more than once every **15 minutes**.
-    let year = 2024;
+    let year = 2026;
     let leaderboard = Leaderboard::get(year, leaderboard_id, &credentials).await?;
 
     // Do something useful.
