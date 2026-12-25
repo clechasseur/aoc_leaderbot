@@ -38,7 +38,7 @@ jobs:
         include:
           - os: ubuntu-26.04
           - platform: apple-darwin
-            os: macos-26
+            os: macos-15
           - platform: pc-windows-msvc
             os: windows-2025
           - crt-static: false
@@ -50,7 +50,7 @@ jobs:
             link-self-contained: true
           - arch: universal
             platform: apple-darwin
-            os: macos-26
+            os: macos-15
         exclude:
           - arch: aarch64
             platform: unknown-freebsd
